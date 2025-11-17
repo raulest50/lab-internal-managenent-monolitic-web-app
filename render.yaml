@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: lab-inventory-site
+    env: docker
+    plan: free
+    numInstances: 1
+    region: oregon
+    healthCheckPath: /
+    disk:
+      name: data
+      mountPath: /var/lib/lab-inventory
+      sizeGB: 1
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: "lab-inventory-site.onrender.com"
+      - key: DB_PATH
+        value: /var/lib/lab-inventory/inventario.db
